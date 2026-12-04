@@ -68,6 +68,20 @@ export default function Sponsors() {
 
       {principal.length > 0 && (
         <div className="sp-principal">
+          <div className="sp-cta">
+            <div>
+              <h3 {...edit("sponsors.ctaTitle")}>{c.ctaTitle}</h3>
+              <p {...edit("sponsors.ctaText")}>{c.ctaText}</p>
+            </div>
+            <a
+              className="btn"
+              href={`mailto:${email}?subject=${encodeURIComponent("Sponsorship enquiry")}`}
+              {...edit("sponsors.ctaButton")}
+            >
+              {c.ctaButton}
+            </a>
+          </div>
+          {/* 
           {principal.map((s) => (
             <Box key={s.id} sponsor={s} className="sp-feature">
               <div className="sp-logo">
@@ -81,6 +95,7 @@ export default function Sponsors() {
               </div>
             </Box>
           ))}
+            */}
         </div>
       )}
 
@@ -108,31 +123,8 @@ export default function Sponsors() {
               </Box>
             ))}
           </div>
-          {scrolling && (
-            <button
-              className="sp-ctrl"
-              aria-label={playing ? "Pause scrolling" : "Resume scrolling"}
-              onClick={() => setPlaying(!playing)}
-            >
-              {playing ? "❚❚" : "▶"}
-            </button>
-          )}
         </div>
       )}
-
-      <div className="sp-cta">
-        <div>
-          <h3 {...edit("sponsors.ctaTitle")}>{c.ctaTitle}</h3>
-          <p {...edit("sponsors.ctaText")}>{c.ctaText}</p>
-        </div>
-        <a
-          className="btn"
-          href={`mailto:${email}?subject=${encodeURIComponent("Sponsorship enquiry")}`}
-          {...edit("sponsors.ctaButton")}
-        >
-          {c.ctaButton}
-        </a>
-      </div>
     </section>
   );
 }

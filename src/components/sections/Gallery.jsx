@@ -158,13 +158,6 @@ export default function Gallery() {
 
           {canSlide && (
             <div className="g-controls">
-              <button
-                className="g-play"
-                aria-label={playing ? "Pause slideshow" : "Play slideshow"}
-                onClick={() => setPlaying(!playing)}
-              >
-                {playing ? "❚❚" : "▶"}
-              </button>
               {pages <= MAX_DOTS ? (
                 <div
                   className="sl-dots"
