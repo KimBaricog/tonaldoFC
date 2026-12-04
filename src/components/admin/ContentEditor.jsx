@@ -8,7 +8,9 @@ import {
   fetchStoredContent,
   saveSections,
 } from "../../services/contentService";
+import { safeUrl } from "../../lib/social";
 import "./style/admin.css";
+
 const DEVICES = [
   { id: "desktop", label: "Desktop", icon: "monitor", pixels: 1440 },
   { id: "tablet", label: "Tablet", icon: "tablet", pixels: 820 },
@@ -141,16 +143,33 @@ export default function ContentEditor() {
     setDraft((d) => ({ ...d, [id]: clone(DEFAULT_CONTENT[id]) }));
 
   const save = async () => {
-    setSaving(true);
     setMessage(null);
+    // social links must be real web addresses; tidy them (instagram.com/x -> https://instagram.com/x) before saving
+    const links = draft.social?.items || [];
+    if (links.some((l) => l.url && !safeUrl(l.url))) {
+      setOpenId("social");
+      return setMessage({
+        type: "err",
+        text: "Fix the social media link marked in red before saving.",
+      });
+    }
+    const toSave = {
+      ...draft,
+      social: {
+        ...draft.social,
+        items: links.map((l) => ({ ...l, url: l.url ? safeUrl(l.url) : "" })),
+      },
+    };
+    setSaving(true);
     try {
       const changes = {};
       for (const id of dirty)
-        changes[id] = deepEqual(draft[id], DEFAULT_CONTENT[id])
+        changes[id] = deepEqual(toSave[id], DEFAULT_CONTENT[id])
           ? null
-          : draft[id]; // back to built-in text = remove the saved copy
+          : toSave[id]; // back to built-in text = remove the saved copy
       await saveSections(changes);
-      setOriginal(draft);
+      setDraft(toSave);
+      setOriginal(toSave);
       setMessage({
         type: "ok",
         text: "Saved. The website now shows your changes.",

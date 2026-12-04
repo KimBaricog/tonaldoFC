@@ -58,5 +58,8 @@ export function ContentProvider({ children }) {
 
 export const useContent = (section) => useContext(Ctx).content[section]
 
+// true inside the admin "Site content" preview
+export const useEditor = () => useContext(Ctx).editor
+
 // Marks an element as editable in the admin preview: <h1 {...edit('hero.line1')}>
 export const edit = (path) => ({ 'data-edit': path })

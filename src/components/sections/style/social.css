@@ -1,0 +1,120 @@
+/* Social media section and footer icons */
+.soc-panel {
+  border-radius: 30px;
+  padding: 60px 48px;
+  background:
+    radial-gradient(
+      520px 300px at 100% 0,
+      rgba(212, 175, 55, 0.2),
+      transparent 70%
+    ),
+    linear-gradient(135deg, #0a0a0a, #1c1c1c);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+.soc-panel .head {
+  margin-bottom: 38px;
+}
+.soc-panel .head h2 {
+  color: #fff;
+}
+.soc-panel .head p {
+  color: #c9c9c9;
+}
+.soc-panel .kick {
+  color: var(--gold);
+}
+.soc-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+.soc-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 250px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  transition: all 0.2s;
+}
+a.soc-card[href]:hover {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+.soc-ic {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--gold);
+  color: #111;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.soc-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.soc-text strong {
+  font-size: 17px;
+  font-weight: 800;
+}
+.soc-text small {
+  color: #b5b5b5;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.soc-go {
+  color: var(--gold);
+  font-size: 20px;
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+a.soc-card[href]:hover .soc-go {
+  transform: translate(3px, -3px);
+}
+.soc-card.empty {
+  opacity: 0.5;
+  border-style: dashed;
+}
+.soc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.soc-links a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #2f2f2f;
+  display: grid;
+  place-items: center;
+  color: #d4d4d8;
+  transition: all 0.2s;
+}
+.soc-links a:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #111;
+  transform: translateY(-2px);
+}
+@media (max-width: 720px) {
+  .soc-panel {
+    padding: 40px 20px;
+    border-radius: 22px;
+  }
+  .soc-card {
+    min-width: 0;
+    width: 100%;
+  }
+}

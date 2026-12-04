@@ -54,6 +54,17 @@ export const DEFAULT_CONTENT = {
     directionsButton: 'Get directions', callButton: 'Call us',
     items: LOCATIONS,
   },
+  social: {
+    kick: 'Follow us', title: 'Stay connected',
+    text: 'Follow Tonaldo FC for training clips, match days and club news.',
+    // Add the club's real links on the admin "Site content" page. A link with no address is not shown on the website.
+    items: [
+      { platform: 'facebook', label: '', url: '' },
+      { platform: 'instagram', label: '', url: '' },
+      { platform: 'tiktok', label: '', url: '' },
+      { platform: 'youtube', label: '', url: '' },
+    ],
+  },
   testimonials: {
     kick: 'Testimonials', title: 'What families say',
     items: QUOTES.map(([initial, who, detail, quote]) => ({ initial, who, detail, quote })),

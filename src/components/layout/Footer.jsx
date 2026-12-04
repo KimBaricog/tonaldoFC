@@ -1,5 +1,6 @@
 import { useContent, edit } from "../../context/ContentContext";
 import { img } from "../../utils/img";
+import SocialLinks from "../ui/SocialLinks";
 
 export default function Footer() {
   const site = useContent("site");
@@ -14,6 +15,7 @@ export default function Footer() {
             <div>TONALDO FC</div>
           </div>
           <p {...edit("site.footerAbout")}>{site.footerAbout}</p>
+          <SocialLinks />
         </div>
         <div>
           <h5>Explore</h5>

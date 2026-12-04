@@ -15,6 +15,7 @@ import Gallery from "./components/sections/Gallery";
 import ContactSection from "./components/sections/ContactSection";
 import MapBlock from "./components/sections/MapBlock";
 import Sponsors from "./components/sections/Sponsors";
+import Social from "./components/sections/Social";
 
 const AdminPage = lazy(() => import("./pages/AdminPage"));
 
@@ -42,7 +43,9 @@ export default function App() {
       <Gallery />
       <ContactSection />
       <MapBlock />
+
       <Sponsors />
+      <Social />
       <Footer />
     </ContentProvider>
   );

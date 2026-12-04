@@ -2,8 +2,12 @@
 // Field types: text, textarea, list. A list has either `fields` (each item is a group of fields)
 // or `of: 'text'` (each item is a single piece of text). `blank` creates a new empty item.
 
+import { PLATFORMS, PLATFORM_NAME } from '../../lib/social'
+
 const text = (key, label, hint) => ({ key, label, hint, type: 'text' })
 const area = (key, label, hint) => ({ key, label, hint, type: 'textarea' })
+const select = (key, label, options) => ({ key, label, options, type: 'select' })
+const url = (key, label, hint) => ({ key, label, hint, type: 'url' })
 const list = (key, label, opts) => ({ key, label, type: 'list', ...opts })
 const heading = [text('kick', 'Small label above the heading'), text('title', 'Heading'), area('text', 'Intro text')]
 
@@ -61,6 +65,13 @@ export const SCHEMA = [
       blank: () => ({ id: `loc-${Date.now().toString(36)}`, name: 'New location', address: '', mapQuery: '', note: '' }),
       fields: [text('name', 'Name (suburb)'), text('address', 'Exact venue address', 'Leave empty if not known: the map then shows the suburb'),
         text('mapQuery', 'Map search (used when there is no address)', 'e.g. Werribee, VIC, Australia'), text('note', 'Small label (optional)', 'e.g. Main academy base')] }),
+  ] },
+  { id: 'social', label: 'Social media', fields: [
+    ...heading,
+    list('items', 'Social media links', { itemName: 'link', blank: () => ({ platform: 'instagram', label: '', url: '' }),
+      title: (it) => `${PLATFORM_NAME[it.platform] || 'Link'}${it.label ? ` · ${it.label}` : ''}${it.url ? '' : ' (no link yet)'}`,
+      fields: [select('platform', 'Platform', PLATFORMS), text('label', 'Handle or short text (optional)', 'e.g. @tonaldofc. For "Website / other" this is the name shown on the card'),
+        url('url', 'Link (web address)', 'Paste the full address, e.g. https://instagram.com/yourclub. Links left empty are not shown on the website.')] }),
   ] },
   { id: 'coaches', label: 'Coaches heading', fields: heading },
   { id: 'gallery', label: 'Gallery heading', fields: heading },
